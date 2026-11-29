@@ -1,0 +1,84 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+project:
+  name: "Erdős–Sós for digraphs"
+  description: >-
+    Sharp containment and counting of prescribed oriented trees in finite
+    loopless Eulerian digraphs, with opposite arcs allowed. The undirected
+    Erdős–Sós theorem follows by replacing every host edge with two arcs.
+  authors: ["Eonwoo Yoo (yooeonwoo)"]
+  responsible_maintainers: ["Eonwoo Yoo (yooeonwoo)"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C20", "05C05", "05C35"]
+sources:
+  - title: "Erdős-Sós for digraphs"
+    authors: ["Dhruv Mubayi", "Jacques Verstraete"]
+    id: "arxiv:2609.10987"
+    type: "paper"
+    location: "arXiv v1, 2026-09-10. Sections 2, 5, 6, 7 and 8.1."
+    relationship: "formalizes"
+    license: "CC0-1.0"
+    author_endorsement: "not-contacted"
+    note: >-
+      Theorem 2.2, the sharpness example in the introduction, Theorem 7.2,
+      Proposition 7.3 and the undirected specialization in Section 8.1.
+related_formalizations:
+  - id: "https://github.com/tadamcz/erdos548/tree/4d1fc53e731c1bf68538543c47634ee761459ee9"
+    relationship: "adapts"
+    note: >-
+      Auxiliary.lean adapts the first-prefix uniqueness and tree edge-partition
+      arguments. The directed counting proof and the derivation of the undirected
+      specialization use this project's directed graph definitions.
+automation:
+  methods:
+    - method: "agent"
+      models: ["gpt-6.2-astra"]
+      framework: "Codex in Orca"
+      tool_setup: "Lean 4 and Mathlib v4.35.0-rc2; Lake, leanchecker and comparator."
+      prompting_notes: >-
+        The maintainer supplied the paper, mathematical targets, statement
+        conventions and verification requirements.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Local kernel, axiom, source, metadata and unsandboxed comparator checks."
+fidelity:
+  divergences: >-
+    The balanced-prefix estimate uses a finite label-swap injection and a
+    single monotone transition per permutation. Good states use zero-based
+    positions. Both quantitative statements use integer subtraction.
+status:
+  scope: >-
+    Five compared declarations cover directed containment, the rooted and
+    embedding counts, the undirected theorem and the equality construction.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "ErdosSosDigraphs.eulerian_erdos_sos"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "ErdosSosDigraphs.embedding_count_lower_bound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "ErdosSosDigraphs.erdos_sos_undirected"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "ErdosSosDigraphs.eulerian_erdos_sos_sharp"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "ErdosSosDigraphs.rooted_counting_inequality"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"

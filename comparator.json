@@ -1,0 +1,30 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ErdosSosDigraphs.eulerian_erdos_sos",
+    "ErdosSosDigraphs.embedding_count_lower_bound",
+    "ErdosSosDigraphs.erdos_sos_undirected",
+    "ErdosSosDigraphs.eulerian_erdos_sos_sharp",
+    "ErdosSosDigraphs.rooted_counting_inequality"
+  ],
+  "definition_names": [
+    "ErdosSosDigraphs.Digraph.Arc",
+    "ErdosSosDigraphs.Digraph.outDeg",
+    "ErdosSosDigraphs.Digraph.inDeg",
+    "ErdosSosDigraphs.Digraph.arcCount",
+    "ErdosSosDigraphs.Digraph.IsEulerian",
+    "ErdosSosDigraphs.Digraph.IsOriented",
+    "ErdosSosDigraphs.Digraph.underlyingGraph",
+    "ErdosSosDigraphs.Digraph.IsOrientedTree",
+    "ErdosSosDigraphs.Digraph.IsEmbedding",
+    "ErdosSosDigraphs.Digraph.embCount",
+    "ErdosSosDigraphs.Digraph.Contains",
+    "ErdosSosDigraphs.Digraph.goodStateCount"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
